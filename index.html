@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aquabark 海櫞 — 眾多回憶所製成的卡牌</title>
+  <meta name="description" content="以堅固的年輪，封存和保護這片綿延的記憶海洋。將隨風流逝的點滴，鑄造成可觸摸到的實體卡牌。">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="https://media.base44.com/images/public/6acf2497af54027b50da07d5/db381672e_logo.jpg/v1/fit/w_180,h_180/db381672e_logo.jpg">
+  
+  <!-- Google Fonts (襯線字體還原) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+TC:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bronze: {
+              DEFAULT: '#9E8264',
+              dark: '#7A6147',
+              light: '#C2AC92',
+            },
+            ink: '#262320',
+            secondary: '#F5F2EE',
+          },
+          fontFamily: {
+            heading: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            caslon: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #262320;
+      background-color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 導航列連結樣式 */
+    .nav-link {
+      font-size: 0.875rem;
+      letter-spacing: 0.12em;
+      color: rgba(38, 35, 32, 0.65);
+      transition: color 0.2s ease;
+      padding-bottom: 4px;
+      border-bottom: 1px solid transparent;
+      cursor: pointer;
+    }
+    .nav-link:hover {
+      color: #7A6147;
+    }
+    .nav-link-active {
+      color: #7A6147;
+      font-weight: 500;
+      border-bottom: 1px solid #9E8264;
+    }
+
+    /* 區塊標題與分隔線 */
+    .section-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+      font-size: 1.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-align: center;
+      color: #262320;
+    }
+    .section-rule {
+      width: 2.5rem;
+      height: 1px;
+      background-color: rgba(158, 130, 100, 0.6);
+      margin: 0.85rem auto 0;
+    }
+
+    /* 頁面切換動畫 */
+    .page-view {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .page-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="flex min-h-screen flex-col bg-white">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="border-b border-bronze/20 bg-white relative z-40">
+    <div class="relative mx-auto flex max-w-6xl flex-col items-center px-4 py-6">
+      
+      <!-- 語言切換按鈕 (桌面版) -->
+      <div class="absolute right-4 top-6 hidden md:block">
+        <span role="group" aria-label="語言 / Language" class="inline-flex items-center gap-1 rounded-full border border-bronze/40 px-2.5 py-1 text-xs tracking-wider text-bronze-dark">
+          <button type="button" onclick="setLang('zh-Hant')" id="btn-zh-Hant" class="px-1 leading-none transition-opacity font-semibold opacity-100">繁</button>
+          <span class="text-bronze/30">|</span>
+          <button type="button" onclick="setLang('zh-Hans')" id="btn-zh-Hans" class="px-1 leading-none transition-opacity opacity-50 hover:opacity-90">简</button>
+          <span class="text-bronze/30">|</span>
+          <button type="button" onclick="setLang('en')" id="btn-en" class="px-1 leading-none transition-opacity opacity-50 hover:opacity-90">EN</button>
+        </span>
+      </div>
+
+      <!-- Logo 與品牌名稱 -->
+      <a onclick="navigateTo('home')" class="flex flex-col items-center cursor-pointer group">
+        <div class="flex flex-col items-center">
+          <span class="inline-block relative h-16 w-16 object-contain mix-blend-multiply md:h-20 md:w-20">
+            <img class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" 
+                 alt="海櫞 Aquabark" 
+                 src="https://media.base44.com/images/public/6acf2497af54027b50da07d5/d0a29b3f9_CE4818AC-0AFE-4E00-9E8C-165EEE914FC4.jpeg">
+          </span>
+        </div>
+        <div class="mt-3 flex items-center gap-3">
+          <span class="h-px w-6 bg-bronze/60"></span>
+          <span class="text-xl tracking-[0.25em] font-normal font-caslon text-ink">Aquabark</span>
+          <span class="h-px w-6 bg-bronze/60"></span>
+        </div>
+      </a>
+
+      <!-- 桌面版導航列 -->
+      <nav class="mt-5 hidden md:block">
+        <ul class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2">
+          <li><a onclick="navigateTo('home')" data-nav="home" class="nav-link nav-link-active" data-i18n="nav_home">首頁</a></li>
+          <li><a onclick="navigateTo('about')" data-nav="about" class="nav-link" data-i18n="nav_about">關於我們</a></li>
+          <li><a onclick="navigateTo('contact')" data-nav="contact" class="nav-link" data-i18n="nav_contact">聯絡</a></li>
+        </ul>
+      </nav>
+
+      <!-- 手機版選單按鈕 -->
+      <button onclick="toggleMobileMenu()" class="absolute right-4 top-6 md:hidden p-1 text-ink" aria-label="開啟選單">
+        <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+        <svg id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 hidden">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 手機版下拉選單 -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-bronze/15 bg-white px-6 py-5 space-y-4 text-center">
+      <ul class="space-y-3">
+        <li><a onclick="navigateTo('home'); toggleMobileMenu();" data-nav="home" class="block py-1 text-sm tracking-widest text-bronze-dark font-medium" data-i18n="nav_home">首頁</a></li>
+        <li><a onclick="navigateTo('about'); toggleMobileMenu();" data-nav="about" class="block py-1 text-sm tracking-widest text-ink/70" data-i18n="nav_about">關於我們</a></li>
+        <li><a onclick="navigateTo('contact'); toggleMobileMenu();" data-nav="contact" class="block py-1 text-sm tracking-widest text-ink/70" data-i18n="nav_contact">聯絡</a></li>
+      </ul>
+      <div class="pt-2 border-t border-bronze/10 flex justify-center">
+        <span class="inline-flex items-center gap-2 rounded-full border border-bronze/40 px-3 py-1 text-xs tracking-wider text-bronze-dark">
+          <button type="button" onclick="setLang('zh-Hant')" class="lang-mob-btn font-semibold">繁</button>
+          <span class="text-bronze/30">|</span>
+          <button type="button" onclick="setLang('zh-Hans')" class="lang-mob-btn opacity-50">简</button>
+          <span class="text-bronze/30">|</span>
+          <button type="button" onclick="setLang('en')" class="lang-mob-btn opacity-50">EN</button>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1">
+
+    <!-- ==================== 1. 首頁 (HOME) ==================== -->
+    <div id="page-home" class="page-view active">
+      <!-- Hero Banner -->
+      <section class="bg-white">
+        <div class="mx-auto max-w-5xl px-4 pt-10">
+          <div class="overflow-hidden">
+            <img src="https://media.base44.com/images/public/6acf2497af54027b50da07d5/2e8e6ee94c76ca91ccbfa99537c3c212_aquabark-card-deck.jpeg" 
+                 alt="眾多回憶所製成的卡牌" 
+                 class="h-[260px] w-full object-cover md:h-[420px]">
+          </div>
+          <p class="mt-4 text-center font-heading text-base italic text-ink/55" data-i18n="hero_caption">眾多回憶所製成的卡牌</p>
+        </div>
+      </section>
+
+      <!-- 關於卡牌創作 -->
+      <section class="mx-auto max-w-5xl px-4 py-16">
+        <h2 class="section-title" data-i18n="sec1_title">關於卡牌創作</h2>
+        <div class="section-rule"></div>
+        <div class="mt-10 grid items-center gap-10 md:grid-cols-2">
+          <div class="overflow-hidden">
+            <img src="https://media.base44.com/images/public/6acf2497af54027b50da07d5/8c214df219115381729b327cddf034ec_aquabark-nfc-cards-2.jpeg" 
+                 alt="卡牌創作" 
+                 class="h-72 w-full object-cover">
+          </div>
+          <div>
+            <p class="text-[15px] leading-loose text-ink/75" data-i18n="sec1_desc">
+              Aquabark 希望運用極具質感的實體卡牌工藝——設計，透過多樣風格與主題的卡牌專案，打造屬於你的記憶庫。
+            </p>
+            <button onclick="navigateTo('about')" class="mt-6 inline-block border border-bronze px-6 py-2 text-sm tracking-wider text-bronze-dark transition-colors hover:bg-bronze hover:text-white cursor-pointer" data-i18n="btn_about">
+              關於我們
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 卡牌設計作品集 -->
+      <section class="bg-secondary/40">
+        <div class="mx-auto max-w-5xl px-4 py-16">
+          <h2 class="section-title" data-i18n="sec2_title">卡牌設計作品集</h2>
+          <div class="section-rule"></div>
+          <div class="mt-10 space-y-12">
+            
+            <!-- 項目 1 -->
+            <div class="grid items-center gap-8 md:grid-cols-2">
+              <div class="overflow-hidden">
+                <img src="https://media.base44.com/images/public/6acf2497af54027b50da07d5/993733ad80a0955009ca1db2d3452724_aquabark-card-back.png" 
+                     alt="原創卡設計" 
+                     class="h-64 w-full object-cover">
+              </div>
+              <div>
+                <div class="flex items-baseline gap-3">
+                  <span class="font-heading text-2xl text-bronze">1</span>
+                  <h3 class="font-heading text-xl text-ink" data-i18n="port1_title">原創卡設計</h3>
+                </div>
+                <p class="mt-3 text-[15px] leading-loose text-ink/70" data-i18n="port1_desc">
+                  我們的方法源自對每一個細節的重視與對結果的承諾。從第一次接觸開始，我們會花時間了解你的需求與目標，透過深入訪談與專業分析，找出真正的問題與機會，而不是只處理表面現象。接著，我們以清晰透明的流程規劃每一步行動，訂造屬於你的卡牌。
+                </p>
+              </div>
+            </div>
+
+            <!-- 項目 2 -->
+            <div class="grid items-center gap-8 md:grid-cols-2">
+              <div class="overflow-hidden md:order-2">
+                <img src="https://media.base44.com/images/public/6acf2497af54027b50da07d5/cb3bf3c8d9313a54ce118d258aeeb7a9_aquabark-illustration.jpeg" 
+                     alt="卡牌插畫製作" 
+                     class="h-64 w-full object-cover">
+              </div>
+              <div class="md:order-1">
+                <div class="flex items-baseline gap-3">
+                  <span class="font-heading text-2xl text-bronze">2</span>
+                  <h3 class="font-heading text-xl text-ink" data-i18n="port2_title">卡牌插畫製作</h3>
+                </div>
+                <p class="mt-3 text-[15px] leading-loose text-ink/70" data-i18n="port2_desc">
+                  我們的方法以專業評估為起點，先深入了解您的需求與目標，再依據實際情況量身規劃最合適的方案。我們重視透明溝通，過程中主動說明每一步的原因與預期效果，讓您清楚掌握進度與結果。透過系統化流程與嚴謹標準，保障您滿意卡牌的呈現。
+                </p>
+              </div>
+            </div>
+
+            <!-- 項目 3 -->
+            <div class="grid items-center gap-8 md:grid-cols-2">
+              <div class="overflow-hidden">
+                <img src="https://media.base44.com/images/public/6acf2497af54027b50da07d5/ec4bb5b2773bc9bbdd256e0b817ecd23_aquabark-cards-portrait.jpeg" 
+                     alt="專屬個人卡片" 
+                     class="h-64 w-full object-cover">
+              </div>
+              <div>
+                <div class="flex items-baseline gap-3">
+                  <span class="font-heading text-2xl text-bronze">3</span>
+                  <h3 class="font-heading text-xl text-ink" data-i18n="port3_title">專屬個人卡片</h3>
+                </div>
+                <p class="mt-3 text-[15px] leading-loose text-ink/70" data-i18n="port3_desc">
+                  我們會與你細緻溝通，從了解您的需求開始，透過你的喜好進行排版。我們重視過程中的透明與回饋，以階段性目標和明確時程掌握進度，並在實時中持續監測與修正，確保卡牌的質量。
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 卡牌回憶海洋 -->
+      <section class="mx-auto max-w-5xl px-4 py-16">
+        <h2 class="section-title" data-i18n="sec3_title">卡牌回憶海洋</h2>
+        <div class="section-rule"></div>
+        <p class="mx-auto mt-8 max-w-2xl text-center text-[15px] leading-loose text-ink/70" data-i18n="sec3_desc">
+          在 Aquabark 的照片庫中，您可以瀏覽完整的卡牌一覽無遺。每張圖片都突顯卡面插畫、排版與色彩的細節，展現我們對視覺敘事的重視。透過這些作品，希望打造屬於你的記憶海洋。
+        </p>
+        <div class="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+          <div class="overflow-hidden">
+            <img src="https://media.base44.com/images/public/6acf2497af54027b50da07d5/2e8e6ee94c76ca91ccbfa99537c3c212_aquabark-card-deck.jpeg" alt="卡牌作品 1" class="h-44 w-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="overflow-hidden">
+            <img src="https://media.base44.com/images/public/6acf2497af54027b50da07d5/b277b77b2c2ed09dc5f1b22de62fb0ca_aquabark-kowloon-boxes.jpeg" alt="卡牌作品 2" class="h-44 w-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="overflow-hidden">
+            <video src="https://base44.app/api/apps/6acf2497af54027b50da07d5/files/mp/public/6acf2497af54027b50da07d5/c478ebfa3e6f1dea5dd45979ceda5570_aquabark-gallery-1.mp4" class="h-44 w-full object-cover" autoplay muted loop playsinline></video>
+          </div>
+          <div class="overflow-hidden">
+            <video src="https://base44.app/api/apps/6acf2497af54027b50da07d5/files/mp/public/6acf2497af54027b50da07d5/4c3c1281cfafbfaeb9744cbf00dc3e01_aquabark-gallery-2.mp4" class="h-44 w-full object-cover" autoplay muted loop playsinline></video>
+          </div>
+        </div>
+      </section>
+
+      <!-- 聯絡資訊區塊 -->
+      <section class="bg-secondary/40">
+        <div class="mx-auto max-w-3xl px-4 py-16 text-center">
+          <h2 class="section-title" data-i18n="sec4_title">聯絡資訊</h2>
+          <div class="section-rule"></div>
+          <dl class="mt-10 space-y-3 font-heading text-ink">
+            <div class="text-lg">Aquabark</div>
+            <div class="text-ink/70" data-i18n="contact_address">中國香港特別行政區，九龍灣宏開道16號309室</div>
+            <div class="text-ink/70">+852 9443 9140</div>
+            <div class="text-bronze-dark">
+              <a href="https://www.instagram.com/aquabark_/" target="_blank" rel="noreferrer" class="hover:underline">@aquabark_</a>
+            </div>
+          </dl>
+          <button onclick="navigateTo('contact')" class="mt-8 inline-block border border-bronze px-6 py-2 text-sm tracking-wider text-bronze-dark transition-colors hover:bg-bronze hover:text-white cursor-pointer" data-i18n="btn_contact">
+            聯絡我們
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 2. 關於我們 (ABOUT) ==================== -->
+    <div id="page-about" class="page-view">
+      <section class="mx-auto max-w-4xl px-4 py-16">
+        <h2 class="section-title" data-i18n="about_page_title">關於 Aquabark 海櫞</h2>
+        <div class="section-rule"></div>
+        
+        <div class="mt-12 overflow-hidden">
+          <img src="https://media.base44.com/images/public/6acf2497af54027b50da07d5/b277b77b2c2ed09dc5f1b22de62fb0ca_aquabark-kowloon-boxes.jpeg" 
+               alt="Aquabark 品牌故事" 
+               class="h-72 md:h-96 w-full object-cover">
+        </div>
+
+        <div class="mt-12 space-y-6 text-[15px] leading-loose text-ink/75">
+          <p data-i18n="about_p1">
+            「海櫞」（Aquabark）結合了海洋（Aqua）的深邃包容與樹皮年輪（Bark）的堅韌紋理。在數位資訊轉瞬即逝的時代，我們相信最珍貴的記憶值得被賦予重量、溫度與觸感。
+          </p>
+          <p data-i18n="about_p2">
+            我們專注於實體卡牌工藝與視覺敘事，將個人故事、品牌理念、紀念時刻以及創新技術（如 NFC 感應互動）融入每一張精心設計的卡牌之中。從紙張肌理的挑選、燙金與印刷工藝，到專屬插畫繪製與盒裝設計，每一個環節都經過反覆推敲。
+          </p>
+          <p data-i18n="about_p3">
+            無論是為企業打造的限量紀念卡組、創作者的專屬收藏卡，或是為重要的人訂製的回憶典藏，Aquabark 都致力於成為你的記憶工匠，讓每一張卡牌都成為可以握在手中的時光膠囊。
+          </p>
+        </div>
+
+        <div class="mt-12 border-t border-bronze/20 pt-10 text-center">
+          <button onclick="navigateTo('contact')" class="inline-block border border-bronze px-8 py-2.5 text-sm tracking-wider text-bronze-dark transition-colors hover:bg-bronze hover:text-white cursor-pointer" data-i18n="about_cta">
+            開始訂製你的專屬卡牌
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 3. 聯絡我們 (CONTACT) ==================== -->
+    <div id="page-contact" class="page-view">
+      <section class="mx-auto max-w-4xl px-4 py-16">
+        <h2 class="section-title" data-i18n="contact_page_title">聯絡我們</h2>
+        <div class="section-rule"></div>
+        <p class="mx-auto mt-6 max-w-xl text-center text-[15px] leading-loose text-ink/70" data-i18n="contact_subtitle">
+          有任何關於卡牌設計、插畫訂製或合作查詢，歡迎隨時與我們聯繫。我們將在 1–2 個工作天內回覆您。
+        </p>
+
+        <div class="mt-12 grid gap-12 md:grid-cols-2">
+          <!-- 左側聯絡資訊 -->
+          <div class="bg-secondary/40 p-8 space-y-6">
+            <h3 class="font-heading text-xl text-ink tracking-wider" data-i18n="contact_info_heading">工作室資訊</h3>
+            <div class="space-y-4 text-[15px] text-ink/75">
+              <div>
+                <div class="text-xs uppercase tracking-widest text-bronze-dark mb-1" data-i18n="label_address">地址</div>
+                <p data-i18n="contact_address">中國香港特別行政區，九龍灣宏開道16號309室</p>
+              </div>
+              <div>
+                <div class="text-xs uppercase tracking-widest text-bronze-dark mb-1" data-i18n="label_phone">電話 / WhatsApp</div>
+                <p><a href="https://wa.me/85294439140" target="_blank" class="hover:text-bronze-dark underline">+852 9443 9140</a></p>
+              </div>
+              <div>
+                <div class="text-xs uppercase tracking-widest text-bronze-dark mb-1">Instagram</div>
+                <p><a href="https://www.instagram.com/aquabark_/" target="_blank" rel="noreferrer" class="text-bronze-dark hover:underline">@aquabark_</a></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側查詢表單 -->
+          <div>
+            <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+              <div>
+                <label class="block text-xs tracking-wider text-ink/70 mb-1.5" data-i18n="form_name">您的姓名 *</label>
+                <input type="text" required class="w-full border border-bronze/30 px-3.5 py-2.5 text-sm focus:border-bronze focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-xs tracking-wider text-ink/70 mb-1.5" data-i18n="form_email">電郵地址 / 聯絡電話 *</label>
+                <input type="text" required class="w-full border border-bronze/30 px-3.5 py-2.5 text-sm focus:border-bronze focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-xs tracking-wider text-ink/70 mb-1.5" data-i18n="form_type">查詢項目</label>
+                <select class="w-full border border-bronze/30 px-3.5 py-2.5 text-sm bg-white focus:border-bronze focus:outline-none">
+                  <option data-i18n="opt_1">原創卡設計</option>
+                  <option data-i18n="opt_2">卡牌插畫製作</option>
+                  <option data-i18n="opt_3">專屬個人卡片 / NFC 卡牌</option>
+                  <option data-i18n="opt_4">其他合作查詢</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs tracking-wider text-ink/70 mb-1.5" data-i18n="form_msg">訊息內容 *</label>
+                <textarea rows="4" required class="w-full border border-bronze/30 px-3.5 py-2.5 text-sm focus:border-bronze focus:outline-none"></textarea>
+              </div>
+              <button type="submit" class="w-full border border-bronze bg-bronze px-6 py-2.5 text-sm tracking-wider text-white transition-colors hover:bg-bronze-dark cursor-pointer" data-i18n="form_submit">
+                發送訊息
+              </button>
+              <p id="form-success" class="hidden text-center text-sm text-bronze-dark pt-2" data-i18n="form_success_msg">
+                感謝您的訊息！我們已收到您的查詢，將盡快與您聯絡。
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-20 border-t border-bronze/20 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-12">
+      <div class="flex flex-col items-center text-center">
+        <div class="flex flex-col items-center">
+          <span class="inline-block relative h-16 w-16 object-contain mix-blend-multiply md:h-20 md:w-20">
+            <img class="w-full h-full object-contain" 
+                 alt="海櫞" 
+                 src="https://media.base44.com/images/public/6acf2497af54027b50da07d5/d0a29b3f9_CE4818AC-0AFE-4E00-9E8C-165EEE914FC4.jpeg">
+          </span>
+        </div>
+        <div class="mt-4 flex items-center gap-3">
+          <span class="h-px w-6 bg-bronze/60"></span>
+          <span class="font-heading text-lg tracking-[0.25em] text-ink">Aquabark</span>
+          <span class="h-px w-6 bg-bronze/60"></span>
+        </div>
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-ink/60" data-i18n="footer_slogan">
+          以堅固的年輪，封存和保護這片綿延的記憶海洋。將隨風流逝的點滴，鑄造成可觸摸到的實體卡牌。
+        </p>
+        <nav class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
+          <a onclick="navigateTo('about')" class="nav-link" data-i18n="nav_about">關於我們</a>
+          <a onclick="navigateTo('contact')" class="nav-link" data-i18n="nav_contact">聯絡</a>
+        </nav>
+        <div class="mt-6 text-xs tracking-wider text-ink/40" data-i18n="footer_copyright">
+          © 2026 Aquabark 海櫞 · 版權所有
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT (路由與多語言切換) ==================== -->
+  <script>
+    // 多語言字典
+    const translations = {
+      'zh-Hant': {
+        nav_home: '首頁',
+        nav_about: '關於我們',
+        nav_contact: '聯絡',
+        hero_caption: '眾多回憶所製成的卡牌',
+        sec1_title: '關於卡牌創作',
+        sec1_desc: 'Aquabark 希望運用極具質感的實體卡牌工藝——設計，透過多樣風格與主題的卡牌專案，打造屬於你的記憶庫。',
+        btn_about: '關於我們',
+        sec2_title: '卡牌設計作品集',
+        port1_title: '原創卡設計',
+        port1_desc: '我們的方法源自對每一個細節的重視與對結果的承諾。從第一次接觸開始，我們會花時間了解你的需求與目標，透過深入訪談與專業分析，找出真正的問題與機會，而不是只處理表面現象。接著，我們以清晰透明的流程規劃每一步行動，訂造屬於你的卡牌。',
+        port2_title: '卡牌插畫製作',
+        port2_desc: '我們的方法以專業評估為起點，先深入了解您的需求與目標，再依據實際情況量身規劃最合適的方案。我們重視透明溝通，過程中主動說明每一步的原因與預期效果，讓您清楚掌握進度與結果。透過系統化流程與嚴謹標準，保障您滿意卡牌的呈現。',
+        port3_title: '專屬個人卡片',
+        port3_desc: '我們會與你細緻溝通，從了解您的需求開始，透過你的喜好進行排版。我們重視過程中的透明與回饋，以階段性目標和明確時程掌握進度，並在實時中持續監測與修正，確保卡牌的質量。',
+        sec3_title: '卡牌回憶海洋',
+        sec3_desc: '在 Aquabark 的照片庫中，您可以瀏覽完整的卡牌一覽無遺。每張圖片都突顯卡面插畫、排版與色彩的細節，展現我們對視覺敘事的重視。透過這些作品，希望打造屬於你的記憶海洋。',
+        sec4_title: '聯絡資訊',
+        contact_address: '中國香港特別行政區，九龍灣宏開道16號309室',
+        btn_contact: '聯絡我們',
+        footer_slogan: '以堅固的年輪，封存和保護這片綿延的記憶海洋。將隨風流逝的點滴，鑄造成可觸摸到的實體卡牌。',
+        footer_copyright: '© 2026 Aquabark 海櫞 · 版權所有',
+        about_page_title: '關於 Aquabark 海櫞',
+        about_p1: '「海櫞」（Aquabark）結合了海洋（Aqua）的深邃包容與樹皮年輪（Bark）的堅韌紋理。在數位資訊轉瞬即逝的時代，我們相信最珍貴的記憶值得被賦予重量、溫度與觸感。',
+        about_p2: '我們專注於實體卡牌工藝與視覺敘事，將個人故事、品牌理念、紀念時刻以及創新技術（如 NFC 感應互動）融入每一張精心設計的卡牌之中。從紙張肌理的挑選、燙金與印刷工藝，到專屬插畫繪製與盒裝設計，每一個環節都經過反覆推敲。',
+        about_p3: '無論是為企業打造的限量紀念卡組、創作者的專屬收藏卡，或是為重要的人訂製的回憶典藏，Aquabark 都致力於成為你的記憶工匠，讓每一張卡牌都成為可以握在手中的時光膠囊。',
+        about_cta: '開始訂製你的專屬卡牌',
+        contact_page_title: '聯絡我們',
+        contact_subtitle: '有任何關於卡牌設計、插畫訂製或合作查詢，歡迎隨時與我們聯繫。我們將在 1–2 個工作天內回覆您。',
+        contact_info_heading: '工作室資訊',
+        label_address: '地址',
+        label_phone: '電話 / WhatsApp',
+        form_name: '您的姓名 *',
+        form_email: '電郵地址 / 聯絡電話 *',
+        form_type: '查詢項目',
+        opt_1: '原創卡設計',
+        opt_2: '卡牌插畫製作',
+        opt_3: '專屬個人卡片 / NFC 卡牌',
+        opt_4: '其他合作查詢',
+        form_msg: '訊息內容 *',
+        form_submit: '發送訊息',
+        form_success_msg: '感謝您的訊息！我們已收到您的查詢，將盡快與您聯絡。'
+      },
+      'zh-Hans': {
+        nav_home: '首页',
+        nav_about: '关于我们',
+        nav_contact: '联络',
+        hero_caption: '众多回忆所制成的卡牌',
+        sec1_title: '关于卡牌创作',
+        sec1_desc: 'Aquabark 希望运用极具质感的实体卡牌工艺——设计，透过多样风格与主题的卡牌专案，打造属于你的记忆库。',
+        btn_about: '关于我们',
+        sec2_title: '卡牌设计作品集',
+        port1_title: '原创卡设计',
+        port1_desc: '我们的方法源自对每一个细节的重视与对结果的承诺。从第一次接触开始，我们会花时间了解你的需求与目标，透过深入访谈与专业分析，找出真正的问题与机会，而不是只处理表面现象。接着，我们以清晰透明的流程规划每一步行动，订造属于你的卡牌。',
+        port2_title: '卡牌插画制作',
+        port2_desc: '我们的方法以专业评估为起点，先深入了解您的需求与目标，再依据实际情况量身规划最合适的方案。我们重视透明沟通，过程中主动说明每一步的原因与预期效果，让您清楚掌握进度与结果。透过系统化流程与严谨标准，保障您满意卡牌的呈现。',
+        port3_title: '专属个人卡片',
+        port3_desc: '我们会与你细致沟通，从了解您的需求开始，透过你的喜好进行排版。我们重视过程中的透明与回馈，以阶段性目标和明确时程掌握进度，并在实时中持续监测与修正，确保卡牌的质量。',
+        sec3_title: '卡牌回忆海洋',
+        sec3_desc: '在 Aquabark 的照片库中，您可以浏览完整的卡牌一览无遗。每张图片都突显卡面插画、排版与色彩的细节，展现我们对视觉叙事的重视。透过这些作品，希望打造属于你的记忆海洋。',
+        sec4_title: '联络资讯',
+        contact_address: '中国香港特别行政区，九龙湾宏开道16号309室',
+        btn_contact: '联络我们',
+        footer_slogan: '以坚固的年轮，封存和保护这片绵延的记忆海洋。将随风流逝的点滴，铸造成可触摸到的实体卡牌。',
+        footer_copyright: '© 2026 Aquabark 海櫞 · 版权所有',
+        about_page_title: '关于 Aquabark 海櫞',
+        about_p1: '“海櫞”（Aquabark）结合了海洋（Aqua）的深邃包容与树皮年轮（Bark）的坚韧纹理。在数字信息转瞬即逝的时代，我们相信最珍贵的记忆值得被赋予重量、温度与触感。',
+        about_p2: '我们专注于实体卡牌工艺与视觉叙事，将个人故事、品牌理念、纪念时刻以及创新技术（如 NFC 感应互动）融入每一张精心设计的卡牌之中。从纸张肌理的挑选、烫金与印刷工艺，到专属插画绘制与盒装设计，每一个环节都经过反复推敲。',
+        about_p3: '无论是为企业打造的限量纪念卡组、创作者的专属收藏卡，或是为重要的人订制的回忆典藏，Aquabark 都致力于成为你的记忆工匠，让每一张卡牌都成为可以握在手中的时光胶囊。',
+        about_cta: '开始订制你的专属卡牌',
+        contact_page_title: '联络我们',
+        contact_subtitle: '有任何关于卡牌设计、插画订制或合作查询，欢迎随时与我们联系。我们将在 1–2 个工作天内回复您。',
+        contact_info_heading: '工作室资讯',
+        label_address: '地址',
+        label_phone: '电话 / WhatsApp',
+        form_name: '您的姓名 *',
+        form_email: '电邮地址 / 联络电话 *',
+        form_type: '查询项目',
+        opt_1: '原创卡设计',
+        opt_2: '卡牌插画制作',
+        opt_3: '专属个人卡片 / NFC 卡牌',
+        opt_4: '其他合作查询',
+        form_msg: '讯息内容 *',
+        form_submit: '发送讯息',
+        form_success_msg: '感谢您的讯息！我们已收到您的查询，将尽快与您联络。'
+      },
+      'en': {
+        nav_home: 'Home',
+        nav_about: 'About Us',
+        nav_contact: 'Contact',
+        hero_caption: 'Cards Crafted from Countless Memories',
+        sec1_title: 'About Card Creation',
+        sec1_desc: 'Aquabark combines tactile physical card craftsmanship with thoughtful design, creating your personal memory archive through diverse styles and themed card projects.',
+        btn_about: 'About Us',
+        sec2_title: 'Card Design Portfolio',
+        port1_title: 'Original Card Design',
+        port1_desc: 'Our approach stems from attention to every detail and commitment to results. From our first conversation, we take time to understand your needs and goals through in-depth discussion, planning every step transparently to craft bespoke cards uniquely yours.',
+        port2_title: 'Card Illustration',
+        port2_desc: 'Starting with professional assessment, we tailor the most suitable visual direction for your project. We value clear communication, explaining the rationale and expected outcome at every stage to ensure the final artwork exceeds your expectations.',
+        port3_title: 'Bespoke Personal Cards',
+        port3_desc: 'We collaborate closely with you, translating your preferences into refined layouts. Through milestone-driven schedules and continuous refinement, we guarantee exceptional print and design quality.',
+        sec3_title: 'Ocean of Card Memories',
+        sec3_desc: 'Explore our curated gallery showcasing card illustrations, typography, and color craftsmanship. Through these works, we hope to build an ocean of memories that belongs to you.',
+        sec4_title: 'Contact Information',
+        contact_address: 'Room 309, 16 Wang Hoi Road, Kowloon Bay, Hong Kong SAR',
+        btn_contact: 'Contact Us',
+        footer_slogan: 'Preserving and protecting this vast ocean of memories with enduring annual rings—forging fleeting moments into tangible physical cards.',
+        footer_copyright: '© 2026 Aquabark · All Rights Reserved',
+        about_page_title: 'About Aquabark',
+        about_p1: 'Aquabark unites the depth of the ocean (Aqua) with the enduring texture of tree rings (Bark). In a fleeting digital age, we believe your most cherished memories deserve weight, warmth, and touch.',
+        about_p2: 'We specialize in physical card craftsmanship and visual storytelling—blending personal narratives, brand heritage, and interactive technologies like NFC into every custom deck.',
+        about_p3: 'Whether creating limited-edition commemorative decks, creator collectibles, or personal keepsakes, Aquabark crafts timeless artifacts you can hold in your hands.',
+        about_cta: 'Start Your Custom Card Project',
+        contact_page_title: 'Contact Us',
+        contact_subtitle: 'For inquiries regarding custom card design, illustration, or collaborations, feel free to reach out. We will respond within 1–2 business days.',
+        contact_info_heading: 'Studio Info',
+        label_address: 'Address',
+        label_phone: 'Phone / WhatsApp',
+        form_name: 'Your Name *',
+        form_email: 'Email / Phone Number *',
+        form_type: 'Inquiry Type',
+        opt_1: 'Original Card Design',
+        opt_2: 'Card Illustration',
+        opt_3: 'Bespoke Personal / NFC Cards',
+        opt_4: 'Other Collaborations',
+        form_msg: 'Message *',
+        form_submit: 'Send Message',
+        form_success_msg: 'Thank you! We have received your message and will get back to you shortly.'
+      }
+    };
+
+    // 切換語言
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      // 更新桌面版語言按鈕狀態
+      ['zh-Hant', 'zh-Hans', 'en'].forEach(l => {
+        const btn = document.getElementById('btn-' + l);
+        if (btn) {
+          if (l === lang) {
+            btn.classList.add('font-semibold', 'opacity-100');
+            btn.classList.remove('opacity-50');
+          } else {
+            btn.classList.remove('font-semibold', 'opacity-100');
+            btn.classList.add('opacity-50');
+          }
+        }
+      });
+    }
+
+    // 單頁路由切換
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('header nav [data-nav]').forEach(link => {
+        if (link.getAttribute('data-nav') === pageId) {
+          link.classList.add('nav-link-active');
+        } else {
+          link.classList.remove('nav-link-active');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 手機版選單開關
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      menu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    }
+
+    // 表單送出處理（目前為前端提示，可接 Formspree 免費收信）
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      document.getElementById('form-success').classList.remove('hidden');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
